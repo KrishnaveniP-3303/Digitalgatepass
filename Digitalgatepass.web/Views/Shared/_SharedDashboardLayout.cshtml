@@ -1,0 +1,49 @@
+
+  @{
+    Layout = "_Layout"; // 👈 This includes the Top Navbar
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"] - Dashboard</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="~/css/Styles.css" />
+</head>
+<body>
+<div class="d-flex">
+    <!-- Sticky Sidebar for Manager/Security -->
+     <div id="sidebar" class="sidebar p-3 d-flex flex-column"
+         style="min-width: 220px; height: 100vh; position: fixed; background-color:white; border-right: 1px solid #ddd; transition: transform 0.3s ease; z-index: 1030;">
+        <h4 class="mb-4"> </h4>
+         <ul class="nav flex-column gap-2">
+            <li><a href="/SharedDashboard/Index" class="nav-link">🏠 Home</a></li>
+
+            <!-- Manager Dropdown -->
+            <li><a class="nav-link" data-bs-toggle="collapse" href="#managerMenu" role="button" aria-controls="managerMenu">👤 Managers</a>
+            <div class="collapse ps-3" id="managerMenu">
+                <ul class="nav flex-column">
+                    <li><a href="/SharedDashboard/ViewStaffs" class="nav-link">📄 Staff Details</a></li>
+                    <li><a href="/SharedDashboard/RequestedStaffs" class="nav-link">📬 Requests</a></li>
+                    <li><a href="#" class="nav-link">📊 Reports</a></li>
+                </ul>
+            </div>
+            </li>
+
+            <!-- Security -->
+            <li><a href="/SharedDashboard/SecurityDashboard" class="nav-link">👤 Securities</a></li>
+        </ul>
+    </div>
+
+
+
+    <div class="flex-grow-1" style="margin-left: 220px; padding: 20px;">
+        @RenderBody()
+        @RenderSection("Scripts", required: false)
+
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,253 @@
+@model List<Digitalgatepass.web.Models.UserViewModel>
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+@section Styles
+ {
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <link rel="stylesheet" href="~/css/style.css" asp-append-version="true" />
+    }
+
+<div class="container-fluid admin-dashboard-page">
+
+   <div class="row align-items-center justify-content-between mb-5 px-3 py-3 shadow-sm rounded-4 sticky" style="background-color: #f8f9fa;">
+
+    <div class="col-md-2">
+        <h3 class="fw-bold text-dark mb-0">
+            <i class="bi bi-speedometer2 text-primary me-2"></i>Dashboard
+        </h3>
+    </div>
+
+    <!-- Center: Search Box -->
+    <div class="col-md-4 ">
+        <div class="input-group rounded-pill border border-2 shadow-sm">
+            <input type="text" class="form-control border-0 bg-light" placeholder="Search..." style="border-top-left-radius: .5rem; border-bottom-left-radius: .5rem;" />
+            <span class="input-group-text text-white border-0" style="border-top-right-radius: .5rem; border-bottom-right-radius: .5rem;">
+                <i class="bi bi-search"></i>
+            </span>
+        </div>
+    </div>
+
+    <!-- Right: Icons -->
+    <div class="col-md-5 d-flex justify-content-end align-items-center gap-4">
+        <a href="#" class="text-dark position-relative fs-5 icon-hover">
+            <i class="bi bi-bell"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill" style="background-color:rgb(169, 120, 214);">
+                3
+            </span>
+        </a>
+        <a href="#" class="text-dark position-relative fs-5 icon-hover">
+            <i class="bi bi-envelope"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill" style="background-color: rgb(169, 120, 214);">
+                5
+            </span>
+        </a>
+        <a href="#" class="text-dark fs-5 icon-hover">
+            <i class="bi bi-gift"> </i>
+        </a>
+    </div>
+     <div class="col-md-1">
+        <a class="btn fw-bold text-light rounded" style="background-color: rgb(155, 111, 196);  border border-radius: 20px;">
+            <i class="text-light "></i>Report
+    </a>
+    </div>
+    
+</div>
+<div class="row g-4 mt-5">
+    @{
+        var cards = new[]
+        {
+            new { Title = "Total Gate Passes", Icon = "bi-journal-text", Value = ViewBag.TotalGatePass ?? 0, Gradient = "linear-gradient(135deg,#B892DB 0%, #9400D3 50% , #00008B 100%)" },
+            new { Title = "Today's Gate Passes", Icon = "bi-calendar-event", Value = ViewBag.TodaysGatePasses ?? 0, Gradient = "linear-gradient(135deg,#B892DB 0%, #9400D3 50% , #00008B 100%)" },
+            new { Title = "Total Approved", Icon = "bi-check-circle-fill", Value = ViewBag.TotalApproved ?? 0, Gradient = "linear-gradient(135deg,#B892DB 0%, #9400D3 50% , #00008B 100%)" },
+            new { Title = "Total Rejected", Icon = "bi-x-circle-fill", Value = ViewBag.TotalRejected ?? 0, Gradient = "linear-gradient(135deg,#B892DB 0%, #9400D3 50% , #00008B 100%)" },
+          
+    };
+    }
+
+    @foreach (var card in cards)
+    {
+        <div class="col-md-3 col-sm-6">
+            <div class="card shadow-sm text-white p-4 h-100" style="border: none; border-radius: 20px; background: @card.Gradient;">
+                <div class="d-flex align-items-start">
+                    <div class="me-3">
+                        <i class="bi @card.Icon fs-2"></i>
+                    </div>
+                    <div>
+                        <div class="fs-3 fw-bold">@card.Value</div>
+                        <div class="fs-6">@card.Title</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+<div class="row mt-3"> 
+
+    <div class="col-md-6 card border-0 shadow-sm rounded-4">
+        <div class="card-body p-4">
+            @if (Model != null && Model.Any())
+            {
+                <div class="table-responsive"  style="border: 15px; border-radius: 20px;">
+                    <table class="table table-hover table-bordered align-middle mb-0">
+                        <thead class="text-center " style="color:#6d22af">
+                            <tr>
+                                <th>#</th>
+                                <th>Profile</th>
+                                <th>Full Name</th>
+                                <th>Department</th>
+                                <th>Manager ID</th>
+                                </tr>
+                        </thead>
+                        <tbody class="text-center">
+                            @{
+                                int serial = 1;
+                            }
+                            @foreach (var user in Model.Take(4))
+                            {
+                                <tr>
+                                    <td class="fw-semibold">@serial</td>
+                                    <td>
+                                        <img src="@Url.Action("GetPhoto", "Home", new { id = user.Id })"
+                                             class="img-thumbnail shadow-sm rounded-circle"
+                                             style="width: 40px; height: 40px; object-fit: cover;"
+                                             alt="User Photo" />
+                                    </td>
+                                    <td class="text-start">@user.FullName</td>
+                                    <td class="text-start">@user.Department</td>
+                                    <td>@user.ManagerId</td>
+                                    
+                                </tr>
+                                serial++;
+                                }
+                        </tbody>
+                    </table>
+                    <div class="text-end m-3">
+                    <a href="/Admin/UserList" class="btn text-light" style="background-color: rgb(142, 75, 204)">View All</a>
+                    </div>
+
+                </div>
+            }
+            else
+            {
+                <div class="text-center text-muted py-5">
+                    <i class="bi bi-exclamation-circle fs-1 mb-3 d-block"></i>
+                    <h5>No users found.</h5>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Doughnut Chart -->
+  <div class="col-md-6 d-flex flex-row justify-content-center align-items-center mt-3 ">
+    
+      <div style="position: relative; width: 300px; height: 300px;">
+         <h3 class="" style="color:#6d22af" >Permission Data</h3>
+        <canvas id="summaryDoughnutChart"></canvas>
+        <div id="chart-center-text"
+             style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+             font-weight: bold; font-size: 20px; color: black">
+        </div>
+    </div>
+</div>
+   </div>
+   <div class="mx-5 mt-5 shadow rounded-4 p-4" style="border: 0.5px solid; border-radius: 20px;">
+    <h5 class="text-center mb-4 text-dark">Recent Gate Passes</h5>
+
+    <div class="table-responsive">
+        <table id="recentPassTable" class="table table-bordered text-dark mb-0">
+            <thead style="position: sticky; top: 0; z-index: 1;">
+                <tr>
+                    <th>User Name</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var pass in ViewBag.RecentGatePasses ?? new List<dynamic>())
+                {
+                    <tr>
+                        <td>@pass.UserName</td>
+                        <td>@pass.Status</td>
+                        <td>@pass.Date.ToString("dd/MM/yyyy")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Chart JS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    const totalUsers = @((ViewBag.TotalUsers ?? 0));
+    const totalGatePass = @((ViewBag.TotalGatePass ?? 0));
+    const approved = @((ViewBag.TotalApproved ?? 0));
+    const rejected = @((ViewBag.TotalRejected ?? 0));
+
+    const ctx = document.getElementById('summaryDoughnutChart').getContext('2d');
+
+    const summaryChart = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Users', 'Gate Passes', 'Approved', 'Rejected'],
+            datasets: [{
+                data: [totalUsers, totalGatePass, approved, rejected],
+                backgroundColor: [
+                    'rgba(54, 162, 235, 0.85)',   // Blue
+                    'rgba(255, 206, 86, 0.85)',   // Yellow
+                    'rgba(40, 167, 69, 0.85)',    // Green
+                    'rgba(220, 53, 69, 0.85)'     // Red
+                ],
+                borderColor: '#fff',
+                borderWidth: 2,
+                hoverOffset: 12
+            }]
+        },
+        options: {
+            responsive: true,
+            cutout: '65%',
+            plugins: {
+                legend: {
+                    position: 'left',
+                    labels: {
+                        boxWidth: 15,
+                        color: 'black',
+                        font: {
+                            size: 13,
+                            family: 'Segoe UI'
+                        }
+                    }
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            return `${context.label}: ${context.raw}`;
+                        }
+                    }
+                }
+            },
+            animation: {
+                animateScale: true,
+                animateRotate: true
+            }
+        }
+    });
+</script>
+<script>
+    $(document).ready(function () {
+        $('#recentPassTable').DataTable({
+            "pageLength": 5, // You can change to 10, 20 etc.
+            "order": [[2, "desc"]], // Default sort by Date column (3rd column)
+             "info":false,
+              
+       
+        });
+    });
+</script>

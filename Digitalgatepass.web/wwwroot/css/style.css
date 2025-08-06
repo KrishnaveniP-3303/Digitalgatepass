@@ -1,0 +1,297 @@
+.hero-section {
+        position: relative;
+        height: 75vh;
+        background-image: linear-gradient(to right, rgba(41, 40, 40, 0.7), rgba(36, 36, 36, 0.05)), url('/images/Gate_LeftFade.png');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: left;
+        color: white;
+        padding: 0 20px;
+    }
+
+    @media (max-width: 768px) {
+        .hero-section {
+            height: auto;
+            padding: 40px 20px;
+            text-align: center;
+            flex-direction: column;
+        }
+
+        .hero-section h3 {
+            font-size: 1.5rem;
+        }
+
+        .hero-section .btn {
+            width: 100%;
+            font-size: 1rem;
+        }
+        
+    }
+
+@keyframes slideInLeft {
+    0% {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.animate-slide-in {
+    animation: slideInLeft 1s ease-out;
+}
+
+
+.nav-link {
+    position: relative;
+    display: inline-block;
+    font-size: larger;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    left: 0;
+    bottom: 0;
+    background-color: rgb(169, 120, 214); /* underline color */
+    transition: width 0.3s;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+.nav-link:hover {
+    color: rgb(140, 62, 212) !important;
+    transition: color 0.3s;
+}
+
+.card-hover {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-top: 4px solid transparent;
+}
+.card-hover:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.1);
+    border-top: 4px solid rgb(140, 62, 212); /* Purple Gradient top border */
+}
+
+
+.card-hover .icon {
+    font-size: 2.5rem;
+    transition: transform 0.3s ease;
+}
+.card-hover:hover .icon {
+    transform: scale(1.2);
+}
+
+  .icon-circle {
+    width: 60px;
+    height: 60px;
+    line-height: 60px;
+    border-radius: 50%;
+    font-size: 24px;
+  }
+
+  .feature-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.1);
+  }
+  .feature-card {
+  transition: all 0.3s ease-in-out;
+  border: 2px solid transparent;
+  border-radius: 15px;
+}
+
+.feature-card:hover {
+  border-color: #8c3ed4; /* Change this to any color you like */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  transform: translateY(-5px);
+}
+
+ .modal-backdrop.show {
+  background-color: transparent !important;
+}
+.modal-right {
+  margin-left: auto;
+  margin-right: 20%; /* Change value to control how right it appears */
+}
+
+.modal-content {
+  background-color: rgba(255, 255, 255, 0.4) !important; /* lighter white */
+  backdrop-filter: blur(4px); /* subtle blur */
+  border: none;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.05);
+}
+
+   .violet-theme {
+        background: #f4f0fa;
+        color: #4b0082;
+    }
+
+    .violet-theme .card {
+        border-color: #d1c4e9;
+        background-color: #ffffff;
+         min-height: 60vh;
+       
+    }
+
+    .violet-theme .btn-success {
+        background-color: #7e57c2;
+        border-color: #7e57c2;
+    }
+
+    .violet-theme .btn-success:hover {
+        background-color: #5e35b1;
+        border-color: #5e35b1;
+    }
+
+    .violet-theme .form-floating > label {
+        color: #4b0082;
+        padding-left: 10px;
+    }
+
+    .violet-theme .form-control {
+        background-color: #f5f0ff;
+        border: 1px solid #ccc;
+        padding-left: 10px;
+    }
+
+    h2 {
+        color: #4b0082;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .form-floating {
+        position: relative;
+    }
+
+    /* Admin Sidebar styles */
+    .sidebar {
+        background-color: white ;
+        color: black;
+        min-height: 100vh;
+        width: 220px;
+    }
+
+    .sidebar .nav-link {
+        color: black;
+        padding: 10px 15px;
+        border-radius: 5px;
+        transition: background-color 0.3s ease;
+    }
+
+    .sidebar .nav-link:hover {
+        background-color: #e69eec; /* Lavender */
+        color: black;
+    }
+
+    .card h6 {
+        margin-bottom: 0.5rem;
+    }
+
+    .card-hover:hover {
+        transform: scale(1.05);
+        transition: transform 0.3s ease;
+        z-index: 1;
+    }
+
+    .card-hover {
+        transition: transform 0.3s ease;
+    }
+    .card h6 {
+    margin-bottom: 0.5rem;
+}
+
+.card-hover:hover {
+    transform: scale(1.05);
+    transition: transform 0.3s ease;
+}
+ 
+.admin-dashboard-page {
+    background-color:rgb(251, 252, 255);
+    min-height: 92.4vh;
+}
+
+.dashboard-card {
+    border-radius: 1rem;
+    background-color:white;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color:black;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.dashboard-icon {
+    font-size: 2rem; /* ✅ Fixed spacing */
+    width: 0px;
+    height: 10px;
+    line-height: 60px;
+    border-radius: 50%;
+    margin: 0 auto 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dashboard-title {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.dashboard-value {
+    font-size: 1.75rem;
+    color: #333;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+    .dashboard-card {
+        padding: 1rem;
+    }
+
+    .dashboard-icon {
+        font-size: 1.75rem;
+        width: 50px;
+        height: 50px;
+    }
+
+    .dashboard-title {
+        font-size: 0.95rem;
+    }
+
+    .dashboard-value {
+        font-size: 1.5rem;
+    }
+}
+
+.icon-hover i {
+    transition: transform 0.2s, color 0.2s;
+}
+.icon-hover:hover i {
+    transform: scale(1.2);
+    color: #0d6efd;
+}
+
+input.form-control:focus {
+    box-shadow: none;
+    background-color: #fff;
+}

@@ -1,0 +1,53 @@
+﻿
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Digitalgatepass.web</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Digitalgatepass.web.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+           <nav class="navbar d-none d-lg-block navbar-expand-lg navbar-light border-bottom box-shadow " style="background-color: #a978d6;">
+    <div class="container-fluid">
+
+
+
+        <!-- Desktop-only navbar items -->
+        <div class="d-none d-lg-flex align-items-center">
+            <a class="navbar-brand fs-6 mx-5">
+                <i class="bi bi-geo-alt-fill text-dark me-2"></i>Sakthi Infra Tex. Your Powerhouse Manufacturing Partner
+            </a>
+|
+            <a class="navbar-brand fs-6 mx-5">
+                <i class="bi bi-envelope-open-fill text-dark me-2"></i> sakthiinfra@gmail.com
+            </a>
+|
+            <a class="navbar-brand fs-6 mx-5">
+                <i class="bi bi-clock-fill text-dark me-2"></i> Office Hours: 9:00 AM – 6:45 PM
+            </a>
+
+            <a class="navbar-brand fs-6 ms-5"><i class="bi bi-facebook text-dark me-4"></i></a>
+            <a class="navbar-brand fs-6 ms-3"><i class="bi bi-twitter text-dark me-4"></i></a>
+            <a class="navbar-brand fs-6 ms-3"><i class="bi bi-linkedin text-dark me-4"></i></a>
+        </div>
+
+    </div>
+</nav>
+</header>
+     <div class="flex-grow-1"  ">
+            @RenderBody()
+        </main>
+    </div>
+
+   
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

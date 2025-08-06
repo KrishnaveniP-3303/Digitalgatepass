@@ -1,0 +1,48 @@
+﻿Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Digitalgatepass.Infrastructure", "Digitalgatepass.Infrastructure\Digitalgatepass.Infrastructure.csproj", "{DBE1F717-EBCA-7D2A-7BC6-0D6CE91983B1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Digitalgatepass.web", "Digitalgatepass.web\Digitalgatepass.web.csproj", "{2042BF87-2F6B-53B7-92E6-A11BE6CE9335}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Digitalgatepass.Domain", "Digitalgatepass.Domain\Digitalgatepass.Domain.csproj", "{911C35F5-C645-452B-90BE-990E1C830B2D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Digitalgatepass.Persistence", "Digitalgatepass.Persistence\Digitalgatepass.Persistence.csproj", "{94D13582-E16D-499F-A5FA-D078D3F0021D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Digitalgatepass.Application", "Digitalgatepass.Application\Digitalgatepass.Application.csproj", "{F6262072-A67D-48CE-B556-415637C10156}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{DBE1F717-EBCA-7D2A-7BC6-0D6CE91983B1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DBE1F717-EBCA-7D2A-7BC6-0D6CE91983B1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DBE1F717-EBCA-7D2A-7BC6-0D6CE91983B1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DBE1F717-EBCA-7D2A-7BC6-0D6CE91983B1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2042BF87-2F6B-53B7-92E6-A11BE6CE9335}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2042BF87-2F6B-53B7-92E6-A11BE6CE9335}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2042BF87-2F6B-53B7-92E6-A11BE6CE9335}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2042BF87-2F6B-53B7-92E6-A11BE6CE9335}.Release|Any CPU.Build.0 = Release|Any CPU
+		{911C35F5-C645-452B-90BE-990E1C830B2D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{911C35F5-C645-452B-90BE-990E1C830B2D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{911C35F5-C645-452B-90BE-990E1C830B2D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{911C35F5-C645-452B-90BE-990E1C830B2D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{94D13582-E16D-499F-A5FA-D078D3F0021D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{94D13582-E16D-499F-A5FA-D078D3F0021D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{94D13582-E16D-499F-A5FA-D078D3F0021D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{94D13582-E16D-499F-A5FA-D078D3F0021D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F6262072-A67D-48CE-B556-415637C10156}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F6262072-A67D-48CE-B556-415637C10156}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F6262072-A67D-48CE-B556-415637C10156}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F6262072-A67D-48CE-B556-415637C10156}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {E70AF5DB-82BB-4ACA-9DFE-824942F30858}
+	EndGlobalSection
+EndGlobal

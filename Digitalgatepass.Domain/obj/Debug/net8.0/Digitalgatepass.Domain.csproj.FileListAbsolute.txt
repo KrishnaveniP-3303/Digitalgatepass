@@ -1,0 +1,12 @@
+C:\Users\Admiin\Desktop\krish\Digitalgatepass\Digitalgatepass.Domain\bin\Debug\net8.0\Digitalgatepass.Domain.deps.json
+C:\Users\Admiin\Desktop\krish\Digitalgatepass\Digitalgatepass.Domain\bin\Debug\net8.0\Digitalgatepass.Domain.dll
+C:\Users\Admiin\Desktop\krish\Digitalgatepass\Digitalgatepass.Domain\bin\Debug\net8.0\Digitalgatepass.Domain.pdb
+C:\Users\Admiin\Desktop\krish\Digitalgatepass\Digitalgatepass.Domain\obj\Debug\net8.0\Digitalgatepass.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Admiin\Desktop\krish\Digitalgatepass\Digitalgatepass.Domain\obj\Debug\net8.0\Digitalgatepass.Domain.AssemblyInfoInputs.cache
+C:\Users\Admiin\Desktop\krish\Digitalgatepass\Digitalgatepass.Domain\obj\Debug\net8.0\Digitalgatepass.Domain.AssemblyInfo.cs
+C:\Users\Admiin\Desktop\krish\Digitalgatepass\Digitalgatepass.Domain\obj\Debug\net8.0\Digitalgatepass.Domain.csproj.CoreCompileInputs.cache
+C:\Users\Admiin\Desktop\krish\Digitalgatepass\Digitalgatepass.Domain\obj\Debug\net8.0\Digitalgatepass.Domain.sourcelink.json
+C:\Users\Admiin\Desktop\krish\Digitalgatepass\Digitalgatepass.Domain\obj\Debug\net8.0\Digitalgatepass.Domain.dll
+C:\Users\Admiin\Desktop\krish\Digitalgatepass\Digitalgatepass.Domain\obj\Debug\net8.0\refint\Digitalgatepass.Domain.dll
+C:\Users\Admiin\Desktop\krish\Digitalgatepass\Digitalgatepass.Domain\obj\Debug\net8.0\Digitalgatepass.Domain.pdb
+C:\Users\Admiin\Desktop\krish\Digitalgatepass\Digitalgatepass.Domain\obj\Debug\net8.0\ref\Digitalgatepass.Domain.dll

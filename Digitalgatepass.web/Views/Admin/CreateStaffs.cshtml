@@ -1,0 +1,63 @@
+@model Digitalgatepass.web.Models.StaffViewModel
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Create User";
+}
+ <link rel="stylesheet" href="~/css/style.css" asp-append-version="true" />
+
+<div class="container violet-theme">
+    <h2 class="">Create Managers & Securities</h2>
+    <div class="row justify-content-center ">
+        <div class="card shadow-lg border-0 rounded-4 animate__animated animate__fadeIn col-md-10">
+            <div class="card-body px-4 py-4">
+                <form asp-action="CreateStaffs" method="post" enctype="multipart/form-data">
+                    <div class="row g-3">
+                            <div class="col-md-6 form-floating">
+                            <input asp-for="UserName" class="form-control" placeholder="Enter Full UserName"/>
+                            <label asp-for="UserName">Full Name</label>
+                        </div>
+
+                        <div class="col-md-6 form-floating">
+                            <input asp-for="Password" class="form-control" placeholder="Enter Password"/>
+                            <label asp-for="Password">Password</label>
+                        </div>
+
+                        <div class="col-md-6 form-floating">
+                            <input asp-for="Email" class="form-control" placeholder="Enter Password"/>
+                            <label asp-for="Email">Email</label>
+                        </div>
+
+                        <div class="col-md-6 form-floating">
+                            <select asp-for="Department" class="form-control">
+                                <option value="" disabled selected>Select Department</option>
+                                <option>HR</option>
+                                <option>IT</option>
+                                <option>Finance</option>
+                                <option>Operations</option>
+                                <option>Security</option>
+                            </select>
+                            <label asp-for="Department">Department</label>
+                        </div>
+                        <div class="col-md-6 form-floating">
+                            <select asp-for="Role" class="form-control">
+                                <option value="" disabled selected>Select Role</option>
+                                <option>Manager</option>
+                                <option>Security</option>
+                            </select>
+                            <label asp-for="Role">Role</label>
+                       
+
+                        <div class="col-12 text-center">
+                            <button type="submit" class="btn btn-success px-5 py-2 mt-3">Create Staffs</button>
+                        </div>
+                    </div>
+                </form>
+
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success mt-4 text-center">@TempData["Success"]</div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

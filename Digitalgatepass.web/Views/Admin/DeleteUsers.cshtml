@@ -1,0 +1,31 @@
+@model Digitalgatepass.web.Models.UserViewModel
+@{
+    ViewData["Title"] = "Delete User";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="mt-5 mx-5">
+<h2>Delete User</h2>
+
+<div class="alert text-light mx-5" style="background-color: rgb(240, 126, 98);">
+    Are you sure you want to delete the User record below?
+</div>
+
+<div class="card p-3 mb-5 mx-5">
+    <dl class="row">
+        <dt class="col-sm-3">FullName</dt>
+        <dd class="col-sm-9">@Model.FullName</dd>
+
+        <dt class="col-sm-3">Department</dt>
+        <dd class="col-sm-9">@Model.Department</dd>
+    </dl>
+</div>
+
+<div class="mx-5">
+<form asp-action="DeleteConfirmedUser" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Yes, Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+</div>
+</div>

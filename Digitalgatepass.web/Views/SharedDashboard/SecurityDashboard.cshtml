@@ -1,0 +1,47 @@
+@model Digitalgatepass.web.Models.SecurityViewModel
+@{
+    Layout = "~/Views/Shared/_SharedDashboardLayout.cshtml";
+    ViewData["Title"] = "Security";
+}
+
+<h2 class="text-center"></h2>
+
+ <div class="col-md-12  mt-5 shadow rounded-4 p-4" 
+     style=" border: 1px solid; border-radius: 20px;">
+    <h5 class="text-center mb-4 text-dark">Recent Gate Passes</h5>
+
+    <div class="table-responsive" style="max-height: 300px; overflow-y: auto;">
+        <table class="table table-bordered text-dark mb-0">
+            <thead style="position: sticky; top: 0; background-color: rgb(0, 0, 83); z-index: 1;color: white;">
+                <tr>
+                    <th>User Name</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                    
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var pass in ViewBag.RecentGatePasses ?? new List<dynamic>())
+                {
+                    <tr>
+                        <td>@pass.UserName</td>
+                        <td>@pass.Status</td>
+                        <td>@pass.Date.ToString("dd/MM/yyyy")</td>
+                        <td>
+                             <form action="/SharedDashboard/ViewProfile" method="get" class="d-inline">
+                          <input type="hidden" name="id" value="@pass.Id" />
+                           <button type="submit" class="btn btn-outline-primary btn-sm">
+                            <i class="bi bi-person-lines-fill me-1"></i>View Profile
+                          </button>
+                           </form>
+                        </td>
+
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</div>

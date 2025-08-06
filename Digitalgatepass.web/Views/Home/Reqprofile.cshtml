@@ -1,0 +1,100 @@
+@model Digitalgatepass.Domain.Entities.OfficeUser
+
+<div class="container mt-5">
+    @if (ViewBag.LatestRequestId != null)
+    {
+        <div class="mb-4 text-end">
+            <a href="/Home/Track/@ViewBag.LatestRequestId" class="btn text-light shadow-sm" style="background-color: blueviolet;">
+                🛰️ Track Your Request
+            </a>
+        </div>
+    }
+
+    <h3 class="text-dark mb-4">
+        <i class="bi bi-person-circle me-2"></i>Staff Bio Details
+    </h3>
+
+    <div class="card p-4 shadow rounded-4 border-0">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+
+                 <h2 class="mb-5">@Model.FullName </h2>
+                <p class="mb-3"><strong>👤 Bio ID :</strong> @Model.BioId</p>
+               
+                <p class="mb-3"><strong>🏢 Department :</strong> @Model.Department</p>
+                <p class="mb-3"><strong>📞 Phone Number :</strong> @Model.PhoneNumber</p>
+            </div>
+            <div class="col-md-4 text-center">
+                <img src="@Url.Action("GetPhoto", "Home", new { id = Model.Id })"
+                     class="img-fluid img-thumbnail shadow"
+                     style="max-width: 180px; border-radius: 12px;"
+                     alt="Staff Photo" />
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <button class="btn text-light " id="applyPermissionBtn" style="background-color: blueviolet;">
+                📩 Apply for Permission
+            </button>
+        </div>
+    </div>
+
+    <!-- Permission Form -->
+    <form method="post" asp-controller="Permission" asp-action="Request" class="d-none mt-5" id="permissionForm">
+        @* Hidden Fields *@
+        <input type="hidden" name="BioId" value="@Model.BioId" />
+        <input type="hidden" name="ManagerId" value="@Model.ManagerId" />
+        <input type="hidden" name="FullName" value="@Model.FullName" />
+        <input type="hidden" name="StaffId" value="@Model.Id" />
+        <input type="hidden" name="Office" value="@Model.FullName" />
+
+        <div class="card p-4 shadow-sm rounded-4 border border-success-subtle bg-light">
+            <h5 class="text-success mb-4">
+                <i class="bi bi-envelope-plus me-2"></i>Request Permission
+            </h5>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">Reason</label>
+                    <select name="Reason" class="form-select" required>
+                        <option value="">-- Select --</option>
+                        <option value="Medical">Medical</option>
+                        <option value="Personal">Personal</option>
+                        <option value="Official">Official</option>
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">Out Date</label>
+                    <input type="date" name="Date" class="form-control" required />
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">Out Time</label>
+                    <input type="time" name="OutTime" class="form-control" required />
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">In Time</label>
+                    <input type="time" name="InTime" class="form-control" required />
+                </div>
+
+                <div class="col-md-12 ">
+                    <button type="submit" class="btn mt-3 text-light px-4 py-2" style="background-color: blueviolet;">
+                        ✅ Request Permission
+                    </button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById("applyPermissionBtn")?.addEventListener("click", function () {
+            const form = document.getElementById("permissionForm");
+            form.classList.remove("d-none");
+            form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    </script>
+}

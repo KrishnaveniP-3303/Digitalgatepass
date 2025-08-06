@@ -1,0 +1,36 @@
+@model Digitalgatepass.web.Models.StaffViewModel
+@{
+    ViewData["Title"] = "Delete Staff";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="mt-5 mx-5">
+<h2>Delete Staff</h2>
+
+<div class="alert text-light mx-5" style="background-color: rgb(240, 126, 98);">
+    Are you sure you want to delete the staff record below?
+</div>
+
+<div class="card p-3 mb-5 mx-5">
+    <dl class="row">
+        <dt class="col-sm-3">Name</dt>
+        <dd class="col-sm-9">@Model.UserName</dd>
+
+        <dt class="col-sm-3">Email</dt>
+        <dd class="col-sm-9">@Model.Email</dd>
+
+        <dt class="col-sm-3">Department</dt>
+        <dd class="col-sm-9">@Model.Department</dd>
+
+        <dt class="col-sm-3">Role</dt>
+        <dd class="col-sm-9">@Model.Role</dd>
+    </dl>
+</div>
+<div class="mx-5">
+<form asp-action="DeleteConfirmedStaff" method="post">
+    <input type="hidden" asp-for="Id" />
+     <button type="submit" class="btn btn-danger">Yes, Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+</div>
+</div>

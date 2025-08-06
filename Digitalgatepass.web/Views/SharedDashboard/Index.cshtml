@@ -1,0 +1,214 @@
+@using Digitalgatepass.Domain.Entities
+@model Digitalgatepass.web.Models.SecurityViewModel
+
+@{
+    Layout = "~/Views/Shared/_SharedDashboardLayout.cshtml";
+    ViewData["Title"] = "Manager & Security Dashboard";
+    var role = ViewBag.Role as string;
+}
+
+<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+ <div class="row align-items-center justify-content-between mb-5 px-3 py-3 shadow-sm rounded-4 sticky" style="background-color: #f8f9fa;">
+   
+    
+    <div class="col-md-2">
+        <h3 class="fw-bold text-dark mb-0">
+            <i class="bi bi-speedometer2 text-primary me-2"></i>Dashboard
+        </h3>
+    </div>
+
+    <div class="col-md-4 ">
+        <div class="input-group rounded-pill border border-2 shadow-sm">
+            <input type="text" class="form-control border-0 bg-light" placeholder="Search..." style="border-top-left-radius: .5rem; border-bottom-left-radius: .5rem;" />
+            <span class="input-group-text text-white border-0" style="border-top-right-radius: .5rem; border-bottom-right-radius: .5rem;">
+                <i class="bi bi-search"></i>
+            </span>
+        </div>
+    </div>
+
+    <div class="col-md-5 d-flex justify-content-end align-items-center gap-4">
+        <a href="/SharedDashboard/RequestedStaffs" class="text-dark position-relative fs-5 icon-hover">
+            <i class="bi bi-bell"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill" style="background-color:rgb(169, 120, 214);">
+                @ViewBag.NewRequestCount
+            </span>
+        </a>
+        <a href="/SharedDashboard/RequestedStaffs" class="text-dark position-relative fs-5 icon-hover">
+            <i class="bi bi-envelope"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill" style="background-color: rgb(169, 120, 214);">
+                5
+            </span>
+        </a>
+        <a href="#" class="text-dark fs-5 icon-hover">
+            <i class="bi bi-gift"> </i>
+        </a>
+    </div>
+    
+     <div class="col-md-1">
+        <a class="btn fw-bold text-light rounded" style="background-color: rgb(155, 111, 196);  border border-radius: 20px;">
+            <i class="text-light "></i>Report
+    </a>
+    </div>
+    
+<div class="container mt-5">
+    <div class="card shadow-lg border-0 rounded-4 p-4">
+        <div class="card-body">
+         @if (role == "Manager")
+            {
+                <h4 class="text-primary mb-4">👨‍💼 Welcome, <strong>Manager</strong>!</h4>
+
+                @if (ViewBag.NewRequestCount > 0)
+                {
+                    <div class="alert alert-info alert-dismissible fade show shadow-sm" role="alert">
+                        <i class="bi bi-bell-fill me-2"></i>
+                        You have <strong>@ViewBag.NewRequestCount</strong> new gate pass request(s).
+                        <a href="/SharedDashboard/RequestedStaffs" class="text-decoration-underline fw-bold">View</a>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                }
+            }
+            else if (role == "Security")
+            {
+                <h4 class="text-primary mb-4">🛡️ Welcome, <strong>Security</strong> Team!</h4>
+
+                <div class="mb-4 d-flex flex-wrap gap-2">
+                    <button id="btnShowApproved" class="btn btn-success shadow-sm">
+                        <i class="bi bi-check-circle-fill me-1"></i> View Approved List
+                    </button>
+                    <button id="btnShowExited" class="btn btn-warning shadow-sm">
+                        <i class="bi bi-box-arrow-right me-1"></i> View Exited List
+                    </button>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-danger shadow-sm">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                    You do not have access to this page.
+                </div>
+            }
+
+            <div id="approvedListSection" style="display:none; margin-top: 30px;">
+                <div class="card bg-primary text-light shadow-sm rounded-4 p-4">
+                    <h5 class="text-center mb-4">
+                        <i class="bi bi-check2-square me-2"></i>Today's Approved Gate Passes
+                    </h5>
+                    <div class="table-responsive" style="max-height: 300px; overflow-y: auto;">
+                        <table class="table table-hover table-bordered table-striped text-light align-middle mb-0">
+                            <thead class="text-uppercase text-center sticky-top" style="background-color: #001f4d;">
+                                <tr>
+                                    <th>User Name</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div id="ExitedListSection" style="display:none; margin-top: 30px;">
+                <div class="card  bg-primary text-light shadow-sm rounded-4 p-4">
+                    <h5 class="text-center mb-4">
+                        <i class="bi bi-box-arrow-right me-2"></i>Today's Exited Gate Passes
+                    </h5>
+                    <div class="table-responsive" style="max-height: 300px; overflow-y: auto;">
+                        <table class="table table-hover table-bordered  text-dark align-middle mb-0">
+                            <thead class="text-uppercase text-center text-light sticky-top" style="background-color: #001f4d;">
+                                <tr>
+                                    <th>User Name</th>
+                                    <th>Status</th>
+                                    <th>Exited At</th
+                                    </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+        document.getElementById("btnShowApproved")?.addEventListener("click", function () {
+        document.getElementById("approvedListSection").style.display = "block";
+        document.getElementById("ExitedListSection").style.display = "none";
+
+        fetch('/SharedDashboard/TodayapprovedList')
+            .then(response => response.json())
+            .then(data => {
+                const tbody = document.querySelector("#approvedListSection tbody");
+                tbody.innerHTML = '';
+
+                if (data.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="4" class="text-center text-light">No approved gate passes found for today.</td></tr>';
+                } else {
+                    data.forEach(pass => {
+                        const row = `
+                            <tr>
+                                <td>${pass.userName}</td>
+                                <td><span class="badge bg-success">${pass.status}</span></td>
+                                <td>${new Date(pass.date).toLocaleDateString()}</td>
+                                <td>
+                                    <a href="/SharedDashboard/ViewProfile?id=${pass.id}" class="btn btn-outline-light btn-sm mb-1">
+                                        <i class="bi bi-person-lines-fill me-1"></i>Profile
+                                    </a>
+                                    <form action="/SharedDashboard/Exit" method="post" class="d-inline">
+                                      <input type="hidden" name="id" value="${pass.id}" />
+                                      <button type="submit" class="btn btn-outline-warning btn-sm"
+                                      onclick="return confirm('Mark as Exited?');">
+                                      <i class="bi bi-box-arrow-right me-1"></i>Exit
+                                      </button>
+                                    </form>
+                                </td>
+                            </tr>`;
+                        tbody.innerHTML += row;
+                    });
+                }
+            })
+            .catch(error => {
+                console.error("Error loading approved passes:", error);
+                alert("Failed to load approved list.");
+            });
+    });
+
+    // Show Exited List
+    document.getElementById("btnShowExited")?.addEventListener("click", function () {
+        document.getElementById("ExitedListSection").style.display = "block";
+        document.getElementById("approvedListSection").style.display = "none";
+
+        fetch('/SharedDashboard/TodayExitedList')
+            .then(response => response.json())
+            .then(data => {
+                const tbody = document.querySelector("#ExitedListSection tbody");
+                tbody.innerHTML = '';
+
+                if (data.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="4" class="text-center text-light">No exited gate passes found for today.</td></tr>';
+                } else {
+                    data.forEach(pass => {
+                        const row = `
+                            <tr>
+                                <td>${pass.userName}</td>
+                                <td><span class="badge bg-warning text-dark">${pass.status}</span></td>
+                             <td>${pass.exitedAt}</td>
+                               
+                            </tr>`;
+                        tbody.innerHTML += row;
+                    });
+                }
+            })
+            .catch(error => {
+                console.error("Error loading exited passes:", error);
+                alert("Failed to load exited list.");
+            });
+    });
+</script>
+}

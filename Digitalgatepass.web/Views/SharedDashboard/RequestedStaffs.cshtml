@@ -1,0 +1,83 @@
+@model List<Digitalgatepass.Domain.Entities.PermissionReq>
+
+@{
+    Layout = "~/Views/Shared/_SharedDashboardLayout.cshtml";
+    ViewData["Title"] = "Manager";
+}
+<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+<link rel="stylesheet" href="~/css/Styles.css" />
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<div class="container mt-4">
+    <h3 class="mb-4 " style="color:blueviolet">
+        <i class="bi bi-file-earmark-person-fill me-2"></i>Permission Requests from Your Staff
+    </h3>
+
+    <div class="card shadow rounded-4 p-4">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle table-bordered">
+                <thead class="table-dark text-center">
+                    <tr>
+                        <th>Staff Name</th>
+                        <th>Reason</th>
+                        <th>Out Time</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="text-center">
+                    @foreach (var req in Model)
+                    {
+                        <tr>
+                            <td>@req.OfficeUser.FullName</td>
+                            <td>@req.Reason</td>
+                            <td>@req.OutTime</td>
+                            <td>@req.Date.ToString("dd/MM/yyyy")</td>
+                            <td>
+                                @if (req.Status == "Approved")
+                                {
+                                    <span class="badge bg-success">Approved</span>
+                                }
+                                else if (req.Status == "Rejected")
+                                {
+                                    <span class="badge bg-danger">Rejected</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-warning text-dark">Pending</span>
+                                }
+                            </td>
+                            <td>
+                                @if (req.Status == "Pending")
+                                {
+                                    <div class="btn-group" role="group">
+                                        <form asp-action="Approve" asp-controller="SharedDashboard" method="post">
+                                            <input type="hidden" name="id" value="@req.Id" />
+                                            <button type="submit" class="btn btn-sm btn-success">
+                                                <i class="bi bi-check-circle me-1"></i>Approve
+                                            </button>
+                                        </form>
+
+                                        <form asp-action="Reject" asp-controller="SharedDashboard" method="post">
+                                            <input type="hidden" name="id" value="@req.Id" />
+                                            <button type="submit" class="btn btn-sm btn-danger">
+                                                <i class="bi bi-x-circle me-1"></i>Reject
+                                            </button>
+                                        </form>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">No Actions</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
